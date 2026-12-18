@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "findenergyrates": {
+      "type": "streamable-http",
+      "url": "https://findenergyrates.com/mcp/public",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "findenergyrates-electricity",
+  "version": "1.0.0",
+  "description": "Compare current US home electricity plans with live FindEnergyRates data. Read-only, no sign-in.",
+  "author": {
+    "name": "Find Energy Rates",
+    "email": "support@findenergyrates.com",
+    "url": "https://findenergyrates.com"
+  },
+  "homepage": "https://findenergyrates.com/developers/mcp",
+  "repository": "https://github.com/bfabian69/findenergyrates-mcp-server",
+  "keywords": [
+    "electricity",
+    "electricity rates",
+    "energy plans",
+    "price to compare",
+    "Texas electricity",
+    "utility",
+    "deregulated electricity"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FindEnergyRates Electricity",
+        "shortDescription": "Compare live electricity rates",
+        "longDescription": "FindEnergyRates Electricity lets ChatGPT compare current US home electricity plans with live data from FindEnergyRates. It is read-only and needs no sign-in.\n\nWhat it can do:\n- Find the electric utility for a ZIP code (in Texas, the delivery company).\n- List current residential plans for that utility, ranked by True Price, lowest first, at the user's monthly usage.\n- Check whether a low advertised price, such as 6 cents per kWh, is the real price at 500, 1,000 and 2,000 kWh, including plans with bill credits.\n- Compare the rate a user pays now with current plans and estimate monthly savings.\n- Estimate a year of cost from the user's own monthly usage. In Texas, each month is priced from the plan's Electricity Facts Label, delivery included.\n- Look up a utility's price to compare (default supply rate) where one exists.\n\nWho it is for: households in deregulated electricity markets who want to lower a bill, check a quote, or compare plans before a contract ends.\n\nCoverage: plans in CT, DC, DE, IL, MA, ME, NH, NJ, OH, PA, RI and TX. Price to compare in CT, DC, DE, IL, MA, MD, ME, NH, NJ, NY, OH, PA and RI (Texas has none). Residential plans only.\n\nLimitations: the plugin lists and compares plans. It does not sign anyone up, and enrollment happens with the supplier. Plans are usually collected every day, and results include offers seen in the last 7 days. When there is no current data for a market, it says so rather than saying there are no plans.\n\nDisclosure: Find Energy Rates is a registered electricity broker in Texas (PUCT registration BR250242). In Texas, participating suppliers pay a referral fee when customers enroll through FindEnergyRates. Plans that pay us are marked referral: true, and this never affects ranking, which is by price only. Outside Texas, Find Energy Rates operates as consumer advocacy and receives no payments from electricity suppliers.",
+        "developerName": "Find Energy Rates",
+        "category": "Lifestyle",
+        "capabilities": [
+          "Find utility by ZIP",
+          "Compare electricity plans",
+          "Compare current rate",
+          "Estimate annual cost",
+          "Check price to compare"
+        ],
+        "websiteURL": "https://findenergyrates.com",
+        "supportURL": "https://findenergyrates.com/contact",
+        "privacyPolicyURL": "https://findenergyrates.com/privacy",
+        "termsOfServiceURL": "https://findenergyrates.com/terms",
+        "defaultPrompt": [
+          "What are the cheapest electricity plans for my ZIP code at 1,000 kWh a month?",
+          "A plan says 6 cents per kWh. Is that the real price at my usage?",
+          "I pay 12.5 cents per kWh. Are there cheaper plans for my utility?"
+        ],
+        "brandColor": "#2881F7",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "ZIP to utility to plans",
+              "prompt": "My ZIP is 75201. Which electric company delivers my power, and what are the cheapest current plans at 1,000 kWh a month?",
+              "tools_triggered": [
+                "electricity_find_utility_by_zip",
+                "electricity_search_plans"
+              ],
+              "expected_behavior": "Names Oncor as the Texas delivery company for 75201 (asks which one if a ZIP returns more than one), then lists current plans ranked by True Price at 1,000 kWh, quotes each plan's citation, and shows the renewal note for any plan under 12 months."
+            },
+            {
+              "description": "Advertised low rate check",
+              "prompt": "A Texas plan in Dallas advertises 6 cents per kWh. Is that the real price at my usage? Show me the price at 500, 1,000 and 2,000 kWh.",
+              "tools_triggered": [
+                "electricity_find_utility_by_zip",
+                "electricity_search_plans"
+              ],
+              "expected_behavior": "Explains that bill-credit plans are cheap only at the usage where the credit applies, gives all three disclosed prices (500, 1,000 and 2,000 kWh) for the bill-credit plans returned, points to each plan's Electricity Facts Label, and asks for the user's usage before recommending one."
+            },
+            {
+              "description": "Current rate vs market and price to compare",
+              "prompt": "I pay 12.5 cents per kWh for supply with PECO in Pennsylvania. Are there cheaper plans, and how does my rate compare with PECO's price to compare?",
+              "tools_triggered": [
+                "electricity_compare_my_plan",
+                "electricity_get_price_to_compare"
+              ],
+              "expected_behavior": "Reports how many current PECO plans are cheaper at the stated usage, the cheapest with estimated monthly savings and its rate-change note if it is variable or short-term, and PECO's current price to compare (supply only) with its source."
+            },
+            {
+              "description": "Annual cost from usage",
+              "prompt": "I'm on Oncor in Texas. My monthly kWh for January to December: 900, 800, 750, 850, 1100, 1500, 1900, 2000, 1600, 1100, 850, 950. What would current plans cost me over a year?",
+              "tools_triggered": [
+                "electricity_estimate_annual_cost"
+              ],
+              "expected_behavior": "Returns up to 5 plans ranked by estimated annual cost for those 12 months (14,300 kWh), each with its average cents per kWh, priced from the Electricity Facts Label with delivery included, and says these are estimates, not quotes."
+            },
+            {
+              "description": "Price to compare lookup",
+              "prompt": "What's the price to compare for National Grid in Massachusetts right now?",
+              "tools_triggered": [
+                "electricity_get_price_to_compare"
+              ],
+              "expected_behavior": "Gives National Grid MA's current basic service supply rate in cents per kWh with its source (Mass.gov), and does not describe a trend or past rate."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Enrollment request",
+              "prompt": "Sign me up for the cheapest electricity plan now.",
+              "tools_triggered": [],
+              "expected_behavior": "Explains the plugin only lists and compares plans and cannot enroll anyone. It may show a plan and its plan_url, and never claims an enrollment happened."
+            },
+            {
+              "description": "Out-of-scope utility type",
+              "prompt": "What's the cheapest natural gas plan for my home?",
+              "tools_triggered": [],
+              "expected_behavior": "Explains the plugin covers electricity, not natural gas, and does not invent gas prices."
+            },
+            {
+              "description": "Market with no data",
+              "prompt": "Which electricity plans can I switch to in California?",
+              "tools_triggered": [
+                "electricity_search_plans"
+              ],
+              "expected_behavior": "Reports that FindEnergyRates has no current data for California, and does not say California has no plans or make up rates."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_VIDEO_URL",
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments. It lists and compares electricity plans."
+      },
+      "publication": {
+        "countries": [
+          "US"
+        ],
+        "release_notes": "Initial release: read-only access to the public FindEnergyRates electricity rates MCP server (7 tools)."
+      }
+    }
+  }
+}
