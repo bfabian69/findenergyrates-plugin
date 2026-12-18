@@ -3,19 +3,37 @@ name: electricity-rates
 description: Look up current home electricity plans, the utility for a ZIP code, the price to compare, savings against a current rate, and a year of cost in deregulated US states using the FindEnergyRates tools. Use when someone asks about electricity rates, plans, suppliers, their bill, or switching providers.
 ---
 
-# Using FindEnergyRates Electricity
+# Electricity rates with FindEnergyRates
 
-1. If the user gives a ZIP code, call `electricity_find_utility_by_zip` first. If more than one utility comes back, ask which one is on their bill.
-2. Ask for their monthly usage in kWh (from the bill) before recommending a plan. Without it, say the results assume 1,000 kWh.
-3. To list plans, call `electricity_search_plans` with the state and the utility name exactly as returned. Quote each plan's `citation`.
-4. To check a rate they pay now, call `electricity_compare_my_plan`. In Texas the rate is the all-in average (bill total / kWh); elsewhere it is the supply rate.
-5. For a year of cost, call `electricity_estimate_annual_cost` with their 12 monthly readings or annual total.
-6. For a utility's default supply rate, call `electricity_get_price_to_compare`. Texas has no price to compare.
+Seven read-only tools, no sign-in:
 
-Rules:
-- Read `status` first. `no_data_for_scope` means FindEnergyRates has no current data there, never that the market has no plans. `needs_utility` means ask which of `candidates` is on their bill.
-- Never call a bill-credit plan (`bill_credit: true`) the cheapest. Give its prices at 500, 1,000 and 2,000 kWh.
+1. `electricity_find_utility_by_zip`: ZIP code to the utility (or utilities) serving it. In Texas, the delivery company (TDSP).
+2. `electricity_list_utilities`: the utilities covered in a state, with exact names to pass to the other tools.
+3. `electricity_search_plans`: up to 5 current plans for one utility, ranked by True Price (what a typical home pays over a year). Filters: contract term, renewable share.
+4. `electricity_compare_my_plan`: how many current plans beat the rate the user pays now, with estimated savings.
+5. `electricity_estimate_annual_cost`: a year of cost from the user's 12 monthly readings or annual total.
+6. `electricity_get_price_to_compare`: the utility's default supply rate, in states that publish one. Texas has none.
+7. `electricity_about`: data sources, coverage, ranking, freshness and disclosures.
+
+## Typical flow
+
+ZIP -> utility -> plans -> (where available) price to compare. Ask for the ZIP code if it was not given; a city name is not enough because one city can have several utilities. Ask for monthly usage (kWh, from the bill) before recommending a plan.
+
+## Read `status` before answering
+
+- `ok`: use the data.
+- `no_matches`: plans exist but the filters removed them all; suggest relaxing one.
+- `no_data_for_scope`: no current data for that market. Never say the market has no plans or is not deregulated.
+- `needs_utility`: the utility name is ambiguous; ask which of `candidates` is on the bill.
+- `not_applicable`: e.g. Texas price to compare. Say so; never supply one.
+- `not_yet_published`: no current price to compare is published. Never quote an old rate.
+
+## Presenting results
+
+- Rates are cents per kWh. State the usage a price is at, and show the term and any monthly fee.
+- Never call a bill-credit plan (`bill_credit: true`) the cheapest; give its prices at 500, 1,000 and 2,000 kWh.
 - Show `rate_change_note` next to any variable, indexed, time-of-use or short-term plan.
-- If a monthly fee is `not_published`, say so; never call it zero.
-- These tools only compare plans. They never enroll anyone. Enrollment happens through the plan's link, with the supplier.
-- Plans marked `referral: true` pay FindEnergyRates on enrollment. This never affects ranking.
+- If `monthly_fee_status` is `not_published`, say the fee is unknown; never call it zero.
+- Quote each plan's `citation`. Link to `plan_url`; if `destination_label` is set, say where the link goes in those words.
+- Plans are ranked by price only. `referral: true` plans pay FindEnergyRates on enrollment; it never affects ranking.
+- Do not enroll, submit forms, or quote a bill. FindEnergyRates is a registered broker in Texas only (PUCT BR250242); outside Texas, results are listings of published offers.

@@ -14,7 +14,7 @@ A ChatGPT plugin (Agent Plugins format) for the public FindEnergyRates MCP serve
 
 ## Build the upload ZIP
 ```
-zip -r findenergyrates.zip plugin.json mcp.json skills assets
+zip -r findenergyrates-1.2.0.zip plugin.json mcp.json skills assets
 ```
 
 The tools only list and compare plans. They never enroll anyone.
