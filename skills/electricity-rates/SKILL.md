@@ -1,6 +1,6 @@
 ---
-name: get-started
-description: How to answer US home electricity plan and rate questions with the FindEnergyRates tools.
+name: electricity-rates
+description: Look up current home electricity plans, the utility for a ZIP code, the price to compare, savings against a current rate, and a year of cost in deregulated US states using the FindEnergyRates tools. Use when someone asks about electricity rates, plans, suppliers, their bill, or switching providers.
 ---
 
 # Using FindEnergyRates Electricity

@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "findenergyrates-electricity",
-  "version": "1.0.0",
+  "name": "findenergyrates",
+  "version": "1.1.0",
   "description": "Compare current US home electricity plans with live FindEnergyRates data. Read-only, no sign-in.",
   "author": {
     "name": "Find Energy Rates",
@@ -22,11 +22,11 @@
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "FindEnergyRates Electricity",
+        "displayName": "FindEnergyRates",
         "shortDescription": "Compare live electricity rates",
-        "longDescription": "FindEnergyRates Electricity lets ChatGPT compare current US home electricity plans with live data from FindEnergyRates. It is read-only and needs no sign-in.\n\nWhat it can do:\n- Find the electric utility for a ZIP code (in Texas, the delivery company).\n- List current residential plans for that utility, ranked by True Price, lowest first, at the user's monthly usage.\n- Check whether a low advertised price, such as 6 cents per kWh, is the real price at 500, 1,000 and 2,000 kWh, including plans with bill credits.\n- Compare the rate a user pays now with current plans and estimate monthly savings.\n- Estimate a year of cost from the user's own monthly usage. In Texas, each month is priced from the plan's Electricity Facts Label, delivery included.\n- Look up a utility's price to compare (default supply rate) where one exists.\n\nWho it is for: households in deregulated electricity markets who want to lower a bill, check a quote, or compare plans before a contract ends.\n\nCoverage: plans in CT, DC, DE, IL, MA, ME, NH, NJ, OH, PA, RI and TX. Price to compare in CT, DC, DE, IL, MA, MD, ME, NH, NJ, NY, OH, PA and RI (Texas has none). Residential plans only.\n\nLimitations: the plugin lists and compares plans. It does not sign anyone up, and enrollment happens with the supplier. Plans are usually collected every day, and results include offers seen in the last 7 days. When there is no current data for a market, it says so rather than saying there are no plans.\n\nDisclosure: Find Energy Rates is a registered electricity broker in Texas (PUCT registration BR250242). In Texas, participating suppliers pay a referral fee when customers enroll through FindEnergyRates. Plans that pay us are marked referral: true, and this never affects ranking, which is by price only. Outside Texas, Find Energy Rates operates as consumer advocacy and receives no payments from electricity suppliers.",
-        "developerName": "Find Energy Rates",
-        "category": "Lifestyle",
+        "longDescription": "FindEnergyRates gives ChatGPT current home electricity plans and rates in deregulated US markets. Plans: Texas, Connecticut, Delaware, Illinois, Maine, Massachusetts, New Hampshire, New Jersey, Ohio, Pennsylvania, Rhode Island and Washington, D.C. The utility's price to compare is also available in Maryland and New York.\n\nStart with a ZIP code. The plugin finds the utility that serves it and returns current plans ranked by True Price, which is what a typical home would pay over a year, not just the headline rate. Each plan comes with its term, fees, renewable share, prices at 500, 1,000 and 2,000 kWh where disclosed, and a link to the plan page. In states that publish one, it also gives the utility's price to compare so you can see whether an offer beats the default rate.\n\nHow it works\n\nSeven read-only tools: find the utility for a ZIP, list the utilities covered in a state, search plans, compare the rate you pay now with current plans (with estimated savings), estimate a year of cost from your own monthly usage, get the price to compare, and explain FindEnergyRates' data and disclosures. Nothing here enrolls you, submits a form, or quotes your bill.\nPlans are ranked by price only. Plans whose price depends on a bill credit, or that can change (variable, indexed, short terms), are listed separately with a note. Some plans pay FindEnergyRates when a customer enrolls; those are marked \"referral\" in the results and the payment never affects ranking.\nPlans are collected from suppliers, utilities, state shopping sites such as Texas's Power to Choose, and comparison sites, usually every day. Results include only offers seen in the last 7 days and carry their data date. When there is no current data for a market, the plugin says so rather than saying there are no plans.\nFindEnergyRates is a registered electricity broker in Texas only (PUCT BR250242). Outside Texas, results are listings of published supplier offers. No account or sign-in is required, and FindEnergyRates does not receive your name, email or the content of your conversation. See the privacy policy for what each request records.",
+        "developerName": "FindEnergyRates (Boxcar Advertising and Marketing LLC)",
+        "category": "Finance",
         "capabilities": [
           "Find utility by ZIP",
           "Compare electricity plans",
@@ -35,7 +35,7 @@
           "Check price to compare"
         ],
         "websiteURL": "https://findenergyrates.com",
-        "supportURL": "https://findenergyrates.com/contact",
+        "supportURL": "https://findenergyrates.com/mcp-for-assistants",
         "privacyPolicyURL": "https://findenergyrates.com/privacy",
         "termsOfServiceURL": "https://findenergyrates.com/terms",
         "defaultPrompt": [
@@ -47,7 +47,7 @@
         "composerIcon": "./assets/icon.png",
         "logo": "./assets/logo.png"
       },
-      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "onboardingSkill": "./skills/electricity-rates/SKILL.md",
       "review": {
         "test_cases": {
           "positive": [
@@ -126,7 +126,7 @@
         "countries": [
           "US"
         ],
-        "release_notes": "Initial release: read-only access to the public FindEnergyRates electricity rates MCP server (7 tools)."
+        "release_notes": "Listing update: seven tools (adds compare my rate, annual cost estimate, utility list and about), True Price ranking, current state coverage, and privacy wording aligned with the privacy policy."
       }
     }
   }

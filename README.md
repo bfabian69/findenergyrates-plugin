@@ -9,12 +9,12 @@ A ChatGPT plugin (Agent Plugins format) for the public FindEnergyRates MCP serve
 ## Layout
 - `plugin.json`: manifest and directory listing (`extensions.com.openai`)
 - `mcp.json`: the remote MCP server, auth `none`
-- `skills/get-started/SKILL.md`: how to use the tools
+- `skills/electricity-rates/SKILL.md`: how to use the tools
 - `assets/`: icon (512) and logo (1024)
 
 ## Build the upload ZIP
 ```
-zip -r findenergyrates-electricity.zip plugin.json mcp.json skills assets
+zip -r findenergyrates.zip plugin.json mcp.json skills assets
 ```
 
 The tools only list and compare plans. They never enroll anyone.
