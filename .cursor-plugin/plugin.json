@@ -1,0 +1,21 @@
+{
+  "name": "findenergyrates",
+  "version": "1.0.0",
+  "description": "Current US home electricity plans and rates from FindEnergyRates: find the utility for a ZIP, compare plans at your usage, check a rate you pay now, estimate a year of cost, and see the utility's price to compare. Read-only, no sign-in.",
+  "author": {
+    "name": "Find Energy Rates",
+    "email": "support@findenergyrates.com",
+    "url": "https://findenergyrates.com"
+  },
+  "homepage": "https://findenergyrates.com/developers/mcp",
+  "repository": "https://github.com/bfabian69/findenergyrates-plugin",
+  "license": "MIT",
+  "keywords": [
+    "findenergyrates",
+    "find energy rates",
+    "findenergyrates electricity rates",
+    "findenergyrates mcp"
+  ],
+  "logo": "assets/logo.png",
+  "mcpServers": ".mcp.json"
+}

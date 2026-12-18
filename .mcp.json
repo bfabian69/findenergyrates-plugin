@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "findenergyrates": {
+      "type": "http",
+      "url": "https://findenergyrates.com/mcp/public"
+    }
+  }
+}
